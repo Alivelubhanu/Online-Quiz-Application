@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Application</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 overflow-hidden">
+    
+    <div id="background-shapes"></div>
+
+    <!-- Login Container -->
+    <div id="login-container" class="screen w-full max-w-sm mx-auto">
+        <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-900 p-8 rounded-2xl shadow-2xl text-center text-white">
+            <!-- Logo -->
+            <div class="bg-white rounded-xl w-16 h-16 flex items-center justify-center mx-auto mb-6 animate-fadeInUp" style="animation-delay: 0.1s;">
+                <span class="text-blue-500 text-4xl font-bold">Q</span>
+            </div>
+            
+            <h1 class="text-3xl font-bold mb-1 animate-fadeInUp" style="animation-delay: 0.2s;">Quiz Galaxy</h1>
+            <p class="text-slate-400 mb-8 animate-fadeInUp" style="animation-delay: 0.3s;">Login to Your Galaxy</p>
+            
+            <div class="animate-fadeInUp" style="animation-delay: 0.4s;">
+                <p id="username-error" class="text-red-500 text-sm mb-2 text-left hidden h-5"></p>
+                <input type="text" id="username" placeholder="Username" class="w-full p-3 rounded-lg border-0 bg-slate-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition mb-4">
+            </div>
+            
+            <button id="login-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105 animate-fadeInUp" style="animation-delay: 0.5s;">
+                Login
+            </button>
+            <button id="guest-btn" class="w-full mt-3 bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105 animate-fadeInUp" style="animation-delay: 0.6s;">
+                Continue as Guest
+            </button>
+        </div>
+    </div>
+
+    <!-- Home Container -->
+    <div id="home-container" class="screen w-full max-w-sm mx-auto hidden">
+        <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-900 p-8 rounded-2xl shadow-2xl text-center text-white">
+            <!-- Logo -->
+            <div class="bg-white rounded-xl w-16 h-16 flex items-center justify-center mx-auto mb-6 animate-fadeInUp" style="animation-delay: 0.1s;">
+                <span class="text-blue-500 text-4xl font-bold">Q</span>
+            </div>
+            
+            <h1 class="text-3xl font-bold mb-1 animate-fadeInUp" style="animation-delay: 0.2s;">Quiz Galaxy</h1>
+            <p id="welcome-message" class="text-slate-400 mb-8 animate-fadeInUp" style="animation-delay: 0.3s;">Welcome, Guest!</p>
+            
+            <button id="start-quiz-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105 mb-3 animate-fadeInUp" style="animation-delay: 0.4s;">
+                Start Quiz
+            </button>
+            <button id="history-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105 mb-3 animate-fadeInUp" style="animation-delay: 0.5s;">
+                My History
+            </button>
+            <button id="leaderboard-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105 mb-3 animate-fadeInUp" style="animation-delay: 0.6s;">
+                Leaderboard
+            </button>
+            <button id="logout-btn" class="w-full mt-3 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105 animate-fadeInUp" style="animation-delay: 0.7s;">
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- History Container -->
+    <div id="history-container" class="screen w-full max-w-2xl mx-auto hidden">
+        <div class="bg-slate-800 p-8 rounded-2xl shadow-2xl text-white">
+            <h2 class="text-3xl font-bold mb-6 text-center">My History</h2>
+            <div id="history-list" class="space-y-4 max-h-96 overflow-y-auto pr-4">
+                <!-- History items will be injected here -->
+            </div>
+            <div class="flex gap-4 mt-6">
+                <button id="back-to-home-from-history-btn" class="w-full bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105">
+                    Back
+                </button>
+                <button id="clear-history-btn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105">
+                    Clear History
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Review Quiz Container -->
+    <div id="review-container" class="screen w-full max-w-2xl mx-auto hidden">
+        <div class="bg-slate-800 p-8 rounded-2xl shadow-2xl text-white">
+            <h2 class="text-3xl font-bold mb-6 text-center">Review Quiz</h2>
+            <div id="review-list" class="space-y-6 max-h-96 overflow-y-auto pr-4">
+                <!-- Review items will be injected here -->
+            </div>
+            <div class="mt-6">
+                <button id="back-to-history-btn" class="w-full bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105">
+                    Back to History
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Leaderboard Container -->
+    <div id="leaderboard-container" class="screen w-full max-w-4xl mx-auto hidden">
+        <div class="bg-slate-800 p-8 rounded-2xl shadow-2xl text-white">
+            <h2 class="text-3xl font-bold mb-6 text-center">Leaderboard</h2>
+            <div class="overflow-x-auto max-h-96">
+                <table class="min-w-full text-sm text-left">
+                    <thead class="bg-slate-700">
+                        <tr>
+                            <th class="p-3">Rank</th>
+                            <th class="p-3">Name</th>
+                            <th class="p-3">Score</th>
+                            <th class="p-3">Category</th>
+                            <th class="p-3">Difficulty</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Leaderboard rows will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex gap-4 mt-6">
+                <button id="back-to-home-from-leaderboard-btn" class="w-full bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105">
+                    Back
+                </button>
+                <button id="clear-leaderboard-btn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105">
+                    Clear Leaderboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Selection Container -->
+    <div id="category-container" class="screen w-full max-w-sm mx-auto hidden">
+        <div class="bg-slate-800 p-8 rounded-2xl shadow-2xl text-white">
+            <h2 class="text-3xl font-bold mb-6 text-center">Quiz Setup</h2>
+
+            <label for="category-select" class="block text-left text-slate-400 mb-2">Select Category: *</label>
+            <select id="category-select" class="w-full p-3 rounded-lg border-0 bg-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition mb-4">
+                <option value="" disabled selected>-- Select Category --</option>
+                <option value="9">General Knowledge</option>
+                <option value="10">Books</option>
+                <option value="11">Film</option>
+                <option value="12">Music</option>
+                <option value="15">Video Games</option>
+                <option value="17">Science & Nature</option>
+                <option value="18">Computers</option>
+                <option value="21">Sports</option>
+                <option value="22">Geography</option>
+                <option value="23">History</option>
+            </select>
+
+            <label for="difficulty-select" class="block text-left text-slate-400 mb-2">Select Difficulty: *</label>
+            <select id="difficulty-select" class="w-full p-3 rounded-lg border-0 bg-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition mb-6">
+                <option value="" disabled selected>-- Select Difficulty --</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+            
+            <button id="start-selected-quiz-btn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105 mb-3 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                Start Quiz
+            </button>
+            <button id="back-to-home-btn" class="w-full mt-2 bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105">
+                Back to Menu
+            </button>
+        </div>
+    </div>
+
+
+    <div id="quiz-wrapper" class="screen w-full max-w-2xl mx-auto hidden">
+        <div id="app-container" class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8">
+
+            <!-- Loading State -->
+            <div id="loader" class="text-center">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-4 border-blue-500 mx-auto"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-300">Loading your questions...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-message" class="hidden text-center">
+                 <svg class="mx-auto h-12 w-12 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p class="mt-4 text-red-600 dark:text-red-400 font-semibold">Oops! Something went wrong.</p>
+                <p class="text-gray-500 dark:text-gray-400">Could not fetch quiz questions. Please check your connection and try again.</p>
+                <button id="retry-btn" class="mt-6 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg transition-transform transform hover:scale-105">
+                    Retry
+                </button>
+            </div>
+
+            <!-- Quiz Content -->
+            <div id="quiz-container" class="hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Question <span id="question-number"></span> of <span id="total-questions"></span></p>
+                    <p id="timer-wrapper" class="text-lg font-bold text-green-500">Time: <span id="timer">30</span></p>
+                    <p class="text-lg font-bold text-blue-500 dark:text-blue-400">Score: <span id="score">0</span></p>
+                </div>
+                <div id="question-wrapper" class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg mb-6">
+                    <h2 id="question" class="text-xl md:text-2xl font-semibold text-gray-800 dark:text-white"></h2>
+                </div>
+                <div id="options" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Options will be injected here by JavaScript -->
+                </div>
+                <button id="next-btn" class="w-full mt-8 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Next Question
+                </button>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-container" class="hidden text-center">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-2">Quiz Completed!</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">You've reached the end of the quiz.</p>
+                <div class="bg-blue-100 dark:bg-blue-900/50 border-2 border-blue-300 dark:border-blue-700 rounded-lg p-6 mb-6">
+                    <p class="text-xl text-gray-700 dark:text-gray-200">Your Final Score:</p>
+                    <p id="final-score" class="text-5xl font-extrabold text-blue-600 dark:text-blue-400 my-2">0</p>
+                </div>
+                <p id="result-message" class="text-lg font-medium text-gray-700 dark:text-gray-200 mb-6"></p>
+                <button id="play-again-btn" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 mb-3">
+                    Play Again
+                </button>
+                <button id="back-to-home-results-btn" class="w-full bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105">
+                    Back to Home
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
+
