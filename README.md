@@ -29,18 +29,27 @@ ________________________________________________________________________________
 ✨ Features
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 .👤 User Login: Start as a guest or log in with a validated username.
+
 .🎯 Quiz Customization: Choose from over 10 categories and 3 difficulty levels.
+
 .⏱️ Dynamic Timer: A 30-second timer that changes color and blinks to create urgency.
+
 .📊 Score Calculation & Results: Get instant feedback with a detailed final score page.
+
 .📜 My History: Automatically saves a history of every quiz you take.
+
 .🧐 Review Answers: Go back through completed quizzes to see your answers vs. the correct ones.
+
 .🏆 Local Leaderboard: Compete against yourself and others on your browser to get the high score.
+
 .🎨 Animated UI: A polished and responsive design with smooth screen transitions and animations.
 _______________________________________________________________________________________________________________________________________________________________________
 🛠️ Tech Stack
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 .Frontend: HTML5, CSS3, JavaScript (ES6+)
+
 .Styling: Custom CSS (Flexbox, Grid, Animations, Transitions) & Tailwind CSS via CDN
+
 .API: Open Trivia DB
 ___________________________________________________________________________________________________________________________________________________________________
 📂 Project Structure
